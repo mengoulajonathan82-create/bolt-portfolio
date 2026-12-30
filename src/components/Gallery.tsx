@@ -1,49 +1,68 @@
+import { useState } from 'react';
+import { Maximize2 } from 'lucide-react';
+import { asset } from '../lib/asset';
+import Lightbox from './Lightbox';
+import Reveal from './Reveal';
+import SectionTitle from './SectionTitle';
+
+const images = [
+  {
+    src: 'images/topologie-vpn.webp',
+    caption: 'Topologie multi-sites : VPN IPSec et WireGuard avec pfSense',
+    contain: true,
+  },
+  {
+    src: 'images/topologie_fortinet.png',
+    caption: 'Réseau segmenté avec FortiGate et supervision Zabbix',
+    contain: true,
+  },
+  {
+    src: 'https://images.pexels.com/photos/2148222/pexels-photo-2148222.jpeg?auto=compress&cs=tinysrgb&w=1200',
+    caption: 'Espace de développement',
+    contain: false,
+  },
+];
+
 export default function Gallery() {
+  const [selected, setSelected] = useState<(typeof images)[number] | null>(null);
+
   return (
     <section id="gallery" className="py-20 bg-gray-900">
       <div className="container mx-auto px-6">
-        <h2 className="text-4xl md:text-5xl font-bold text-white text-center mb-4">
-          Galerie
-        </h2>
-        <p className="text-gray-400 text-center mb-16 max-w-2xl mx-auto">
-          Découvrez mon univers professionnel et mes projets en images
-        </p>
+        <SectionTitle title="Galerie" subtitle="Découvrez mon univers professionnel et mes projets en images" />
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
-          <div className="group relative overflow-hidden rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300">
-            <img
-              src="/images/Topologie.png"
-              alt="Workspace Setup"
-              className="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-300"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-gray-900 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
-              <p className="text-white font-semibold">Environnement de travail</p>
-            </div>
-          </div>
-
-          <div className="group relative overflow-hidden rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300">
-            <img
-              src="/images/topologie_fortinet.png"
-              alt="Tech Setup"
-              className="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-300"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-gray-900 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
-              <p className="text-white font-semibold">Infrastructure technologique</p>
-            </div>
-          </div>
-
-          <div className="group relative overflow-hidden rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 md:col-span-2 lg:col-span-1">
-            <img
-              src="https://images.pexels.com/photos/2148222/pexels-photo-2148222.jpeg?auto=compress&cs=tinysrgb&w=800"
-              alt="Developer Workspace"
-              className="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-300"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-gray-900 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
-              <p className="text-white font-semibold">Espace de développement</p>
-            </div>
-          </div>
+          {images.map((image, index) => (
+            <Reveal key={image.src} delay={index * 100}>
+              <button
+                type="button"
+                onClick={() => setSelected(image)}
+                aria-label={`Agrandir : ${image.caption}`}
+                className="card-glow group block w-full text-left rounded-xl overflow-hidden bg-gray-800"
+              >
+                <span className={`relative block h-64 overflow-hidden ${image.contain ? 'bg-white' : ''}`}>
+                  <img
+                    src={asset(image.src)}
+                    alt=""
+                    loading="lazy"
+                    className={`w-full h-full transition-transform duration-700 ease-smooth group-hover:scale-105 ${
+                      image.contain ? 'object-contain p-2' : 'object-cover'
+                    }`}
+                  />
+                  <span className="absolute top-3 right-3 p-2 rounded-full bg-gray-900/80 text-emerald-400">
+                    <Maximize2 size={16} />
+                  </span>
+                </span>
+                <span className="block p-4 text-white font-semibold">{image.caption}</span>
+              </button>
+            </Reveal>
+          ))}
         </div>
       </div>
+
+      {selected && (
+        <Lightbox src={asset(selected.src)} alt={selected.caption} onClose={() => setSelected(null)} />
+      )}
     </section>
   );
 }

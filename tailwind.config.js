@@ -2,7 +2,9 @@
 export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
-    extend: {},
+    extend: {
+      transitionTimingFunction: { smooth: 'cubic-bezier(0.22, 1, 0.36, 1)' },
+    },
   },
   plugins: [],
 };

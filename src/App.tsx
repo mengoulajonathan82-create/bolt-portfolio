@@ -9,6 +9,7 @@ import About from './components/About';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import ArticleDetail from './components/ArticleDetail';
+import PageEffects from './components/PageEffects';
 
 function App() {
   const [selectedArticleId, setSelectedArticleId] = useState<string | null>(null);
@@ -16,6 +17,7 @@ function App() {
   if (selectedArticleId) {
     return (
       <div className="min-h-screen bg-gray-900">
+        <PageEffects />
         <Header />
         <ArticleDetail
           articleId={selectedArticleId}
@@ -28,6 +30,7 @@ function App() {
 
   return (
     <div className="min-h-screen bg-gray-900">
+      <PageEffects />
       <Header />
       <Hero />
       <About />

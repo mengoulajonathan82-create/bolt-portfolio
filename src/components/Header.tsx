@@ -1,15 +1,30 @@
 import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 
+const navItems = [
+  { id: 'home', label: 'Accueil' },
+  { id: 'about', label: 'À propos' },
+  { id: 'projects', label: 'Projets' },
+  { id: 'skills', label: 'Compétences' },
+  { id: 'blog', label: 'Blog' },
+  { id: 'contact', label: 'Contact' },
+];
+
 export default function Header() {
+  const [activeId, setActiveId] = useState('home');
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
+      const current = navItems.filter(({ id }) => {
+        const section = document.getElementById(id);
+        return section && section.getBoundingClientRect().top <= window.innerHeight * 0.4;
+      });
+      if (current.length > 0) setActiveId(current[current.length - 1].id);
     };
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -24,7 +39,7 @@ export default function Header() {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled ? 'bg-gray-900/95 backdrop-blur-sm shadow-lg' : 'bg-transparent'
+        isScrolled || isMobileMenuOpen ? 'bg-gray-900/95 backdrop-blur-sm shadow-lg' : 'bg-transparent'
       }`}
     >
       <nav className="container mx-auto px-6 py-4">
@@ -41,23 +56,27 @@ export default function Header() {
           </a>
 
           <div className="hidden md:flex space-x-8">
-            {['home', 'projects', 'skills', 'blog', 'about', 'contact'].map((item) => (
+            {navItems.map(({ id, label }) => (
               <a
-                key={item}
-                href={`#${item}`}
+                key={id}
+                href={`#${id}`}
                 onClick={(e) => {
                   e.preventDefault();
-                  scrollToSection(item);
+                  scrollToSection(id);
                 }}
-                className="text-gray-300 hover:text-emerald-400 transition-colors capitalize"
+                className={`nav-link transition-colors hover:text-emerald-400 ${
+                  activeId === id ? 'is-active text-emerald-400' : 'text-gray-300'
+                }`}
               >
-                {item === 'home' ? 'Accueil' : item === 'projects' ? 'Projets' : item === 'skills' ? 'Compétences' : item === 'blog' ? 'Blog' : item === 'about' ? 'À propos' : 'Contact'}
+                {label}
               </a>
             ))}
           </div>
 
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            aria-label={isMobileMenuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
+            aria-expanded={isMobileMenuOpen}
             className="md:hidden text-white hover:text-emerald-400 transition-colors"
           >
             {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
@@ -66,17 +85,17 @@ export default function Header() {
 
         {isMobileMenuOpen && (
           <div className="md:hidden mt-4 pb-4 space-y-4">
-            {['home', 'projects', 'skills', 'blog', 'about', 'contact'].map((item) => (
+            {navItems.map(({ id, label }) => (
               <a
-                key={item}
-                href={`#${item}`}
+                key={id}
+                href={`#${id}`}
                 onClick={(e) => {
                   e.preventDefault();
-                  scrollToSection(item);
+                  scrollToSection(id);
                 }}
-                className="block text-gray-300 hover:text-emerald-400 transition-colors capitalize"
+                className="block text-gray-300 hover:text-emerald-400 transition-colors"
               >
-                {item === 'home' ? 'Accueil' : item === 'projects' ? 'Projets' : item === 'skills' ? 'Compétences' : item === 'blog' ? 'Blog' : item === 'about' ? 'À propos' : 'Contact'}
+                {label}
               </a>
             ))}
           </div>

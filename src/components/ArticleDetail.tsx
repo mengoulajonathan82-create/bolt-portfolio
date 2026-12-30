@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { ArrowLeft, Calendar, Play } from 'lucide-react';
 import { supabase } from '../lib/supabase';
+import { asset } from '../lib/asset';
 import CommentForm from './CommentForm';
 import CommentsList from './CommentsList';
 
@@ -30,7 +31,11 @@ export default function ArticleDetail({ articleId, onBack }: ArticleDetailProps)
 
   useEffect(() => {
     const fetchArticle = async () => {
-      const { data, error } = await supabase
+      if (!supabase) {
+        setLoading(false);
+        return;
+      }
+      const { data } = await supabase
         .from('blog_articles')
         .select('*')
         .eq('id', articleId)
@@ -159,7 +164,7 @@ export default function ArticleDetail({ articleId, onBack }: ArticleDetailProps)
         <article className="max-w-3xl mx-auto">
           <div className="mb-8">
             <img
-              src={article.image}
+              src={asset(article.image)}
               alt={article.title}
               className="w-full h-96 object-cover rounded-lg mb-8"
             />

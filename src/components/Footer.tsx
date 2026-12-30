@@ -16,13 +16,19 @@ export default function Footer() {
           <div>
             <h4 className="text-lg font-semibold mb-4">Navigation</h4>
             <ul className="space-y-2">
-              {['Accueil', 'Projets', 'Compétences', 'À propos', 'Contact'].map((item) => (
-                <li key={item}>
+              {[
+                { id: 'home', label: 'Accueil' },
+                { id: 'about', label: 'À propos' },
+                { id: 'projects', label: 'Projets' },
+                { id: 'skills', label: 'Compétences' },
+                { id: 'contact', label: 'Contact' },
+              ].map(({ id, label }) => (
+                <li key={id}>
                   <a
-                    href={`#${item.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, '')}`}
+                    href={`#${id}`}
                     className="text-gray-400 hover:text-emerald-400 transition-colors"
                   >
-                    {item}
+                    {label}
                   </a>
                 </li>
               ))}
@@ -33,7 +39,7 @@ export default function Footer() {
             <h4 className="text-lg font-semibold mb-4">Réseaux Sociaux</h4>
             <div className="flex space-x-4">
               <a
-                href="https://github.com"
+                href="https://github.com/mengoulajonathan82-create"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-3 bg-gray-800 rounded-full hover:bg-emerald-500 transition-all duration-300 hover:scale-110"
@@ -42,7 +48,7 @@ export default function Footer() {
                 <Github size={20} />
               </a>
               <a
-                href="https://linkedin.com"
+                href="https://www.linkedin.com/in/jonathan-mengoula-4046a4335/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-3 bg-gray-800 rounded-full hover:bg-emerald-500 transition-all duration-300 hover:scale-110"
@@ -67,7 +73,7 @@ export default function Footer() {
 
         <div className="border-t border-gray-800 pt-8 text-center">
           <p className="text-gray-400">
-            &copy; {currentYear} mengoulajonathan. Tous droits réservés.
+            &copy; {currentYear} Jonathan MENGOULA. Tous droits réservés.
           </p>
           <p className="text-gray-500 text-sm mt-2">
             Développé avec React, TypeScript et Tailwind CSS

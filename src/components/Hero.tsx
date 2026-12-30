@@ -1,5 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Github, Linkedin, Mail, Download } from 'lucide-react';
+import { asset } from '../lib/asset';
+import BlurText from './BlurText';
 
 export default function Hero() {
   const [text, setText] = useState('');
@@ -17,28 +19,22 @@ export default function Hero() {
   }, [index]);
 
   return (
-    <section 
-      id="home" 
-      className="min-h-screen flex items-center justify-center text-white relative"
-      style={{
-        backgroundImage: `url('/images/IMG_0756.png')`,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-        backgroundAttachment: 'fixed'
-      }}
+    <section
+      id="home"
+      className="min-h-screen flex items-center justify-center text-white relative overflow-hidden bg-cover bg-center md:bg-fixed"
+      style={{ backgroundImage: `url('${asset('images/hero.webp')}')` }}
     >
       {/* Overlay sombre pour améliorer la lisibilité du texte */}
-      <div className="absolute inset-0 bg-black bg-opacity-60"></div>
-      
+      <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/65 to-gray-900"></div>
+
       <div className="container mx-auto px-6 py-20 relative z-10">
         <div className="max-w-4xl mx-auto text-center">
-          <div className="mb-8 animate-fade-in">
-            {/* Suppression de l'image ici car elle est maintenant en background */}
+          <div className="mb-8 rise">
             <p className="text-sm text-gray-300 mb-6">Bienvenue sur mon portfolio</p>
           </div>
 
-          <h1 className="text-5xl md:text-7xl font-bold mb-4 animate-slide-up">
-            Jonathan MENGOULA
+          <h1 className="text-5xl md:text-7xl font-bold mb-4">
+            <BlurText text="Jonathan MENGOULA" highlight={['MENGOULA']} />
           </h1>
 
           <div className="h-16 mb-8">
@@ -48,14 +44,15 @@ export default function Hero() {
             </p>
           </div>
 
-          <p className="text-xl text-gray-200 mb-12 max-w-2xl mx-auto animate-slide-up">
+          <p className="text-xl text-gray-200 mb-12 max-w-2xl mx-auto rise" style={{ animationDelay: '350ms' }}>
             Etudiant en réseaux, cybersécurité et développement. Passionné par les infrastructures sécurisées et l'innovation technologique.
           </p>
 
-          <div className="flex flex-col items-center space-y-6 animate-slide-up">
+          <div className="flex flex-col items-center space-y-6 rise" style={{ animationDelay: '500ms' }}>
             <div className="flex justify-center space-x-6">
               <a
-                href="https://github.com"
+                href="https://github.com/mengoulajonathan82-create"
+                aria-label="GitHub"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-3 bg-gray-800 rounded-full hover:bg-emerald-500 transition-all duration-300 hover:scale-110"
@@ -63,7 +60,8 @@ export default function Hero() {
                 <Github size={24} />
               </a>
               <a
-                href="https://www.linkedin.com/in/jonathan-mengoula-4046a4335/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3BLJRfhee4RBWzV0K6asra1A%3D%3D"
+                aria-label="LinkedIn"
+                href="https://www.linkedin.com/in/jonathan-mengoula-4046a4335/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-3 bg-gray-800 rounded-full hover:bg-emerald-500 transition-all duration-300 hover:scale-110"
@@ -71,6 +69,7 @@ export default function Hero() {
                 <Linkedin size={24} />
               </a>
               <a
+                aria-label="Email"
                 href="mailto:mengoulajonathan82@gmail.com"
                 className="p-3 bg-gray-800 rounded-full hover:bg-emerald-500 transition-all duration-300 hover:scale-110"
               >
@@ -79,9 +78,9 @@ export default function Hero() {
             </div>
 
             <a
-              href="/documents/cv.pdf" 
-              download="cv.pdf"
-              className="inline-flex items-center space-x-2 bg-emerald-500 hover:bg-emerald-600 text-white font-semibold py-3 px-8 rounded-lg transition-all duration-300 hover:scale-105 hover:shadow-lg"
+              href={asset('documents/cv.pdf')}
+              download="CV-Jonathan-MENGOULA.pdf"
+              className="inline-flex items-center space-x-2 btn-orbit text-white font-semibold py-3 px-8 rounded-full"
             >
               <Download size={20} />
               <span>Télécharger mon CV</span>

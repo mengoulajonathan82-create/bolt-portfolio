@@ -20,6 +20,10 @@ export default function CommentsList({ articleId, refreshTrigger }: CommentsList
 
   useEffect(() => {
     const fetchComments = async () => {
+      if (!supabase) {
+        setLoading(false);
+        return;
+      }
       const { data } = await supabase
         .from('blog_comments')
         .select('id, author_name, content, created_at')

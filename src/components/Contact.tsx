@@ -1,6 +1,10 @@
 import { useState } from 'react';
 import { Send, Mail, Phone, MapPin } from 'lucide-react';
 import { supabase } from '../lib/supabase';
+import Reveal from './Reveal';
+import SectionTitle from './SectionTitle';
+
+const EMAIL = 'mengoulajonathan82@gmail.com';
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -9,10 +13,19 @@ export default function Contact() {
     subject: '',
     message: ''
   });
-  const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
+  const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error' | 'mail'>('idle');
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    // Sans base de données, on ouvre la messagerie du visiteur avec le message prérempli.
+    if (!supabase) {
+      const body = `${formData.message}\n\n${formData.name}\n${formData.email}`;
+      window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(formData.subject)}&body=${encodeURIComponent(body)}`;
+      setStatus('mail');
+      return;
+    }
+
     setStatus('sending');
 
     try {
@@ -28,7 +41,7 @@ export default function Contact() {
       setStatus('success');
       setFormData({ name: '', email: '', subject: '', message: '' });
       setTimeout(() => setStatus('idle'), 3000);
-    } catch (error) {
+    } catch {
       setStatus('error');
       setTimeout(() => setStatus('idle'), 3000);
     }
@@ -44,15 +57,13 @@ export default function Contact() {
   return (
     <section id="contact" className="py-20 bg-gray-900">
       <div className="container mx-auto px-6">
-        <h2 className="text-4xl md:text-5xl font-bold text-white text-center mb-4">
-          Contact
-        </h2>
-        <p className="text-gray-400 text-center mb-16 max-w-2xl mx-auto">
-          Vous avez un projet ou souhaitez discuter ? N'hésitez pas à me contacter
-        </p>
+        <SectionTitle
+          title="Contact"
+          subtitle="Vous avez un projet ou souhaitez discuter ? N'hésitez pas à me contacter"
+        />
 
         <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-12">
-          <div>
+          <Reveal>
             <h3 className="text-2xl font-bold text-white mb-6">
               Restons en contact
             </h3>
@@ -95,9 +106,9 @@ export default function Contact() {
                 </div>
               </div>
             </div>
-          </div>
+          </Reveal>
 
-          <div>
+          <Reveal delay={120}>
             <form onSubmit={handleSubmit} className="space-y-6">
               <div>
                 <label htmlFor="name" className="block text-white font-semibold mb-2">
@@ -166,7 +177,7 @@ export default function Contact() {
               <button
                 type="submit"
                 disabled={status === 'sending'}
-                className="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-semibold py-3 px-6 rounded-lg flex items-center justify-center space-x-2 transition-all duration-300 hover:transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full btn-orbit text-white font-semibold py-3 px-6 rounded-full flex items-center justify-center space-x-2 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {status === 'sending' ? (
                   <span>Envoi en cours...</span>
@@ -186,13 +197,19 @@ export default function Contact() {
                 </p>
               )}
 
+              {status === 'mail' && (
+                <p className="text-emerald-400 text-center" role="status">
+                  Votre messagerie s'ouvre avec le message prêt à envoyer. Si rien ne se passe, écrivez à {EMAIL}.
+                </p>
+              )}
+
               {status === 'error' && (
                 <p className="text-red-400 text-center">
                   Une erreur s'est produite. Veuillez réessayer.
                 </p>
               )}
             </form>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

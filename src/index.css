@@ -2,6 +2,17 @@
 @tailwind components;
 @tailwind utilities;
 
+@property --angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+:root {
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --mint: 52 211 153;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -10,34 +21,223 @@
   body {
     @apply bg-gray-900 text-white;
   }
+
+  section[id] {
+    scroll-margin-top: 3.5rem;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--mint));
+    outline-offset: 3px;
+  }
 }
 
-@layer utilities {
-  .animate-fade-in {
-    animation: fadeIn 1s ease-in;
+@layer components {
+  /* Apparition au défilement */
+  .reveal {
+    opacity: 0;
+    transform: translateY(26px);
+    transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
   }
 
-  .animate-slide-up {
-    animation: slideUp 0.8s ease-out;
+  /* Entrée du hero, jouée au chargement */
+  .rise {
+    animation: rise 0.9s var(--ease) backwards;
   }
 
-  @keyframes fadeIn {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
-    }
+  /* Mots flous qui deviennent nets */
+  .blur-word {
+    display: inline-block;
+    opacity: 0;
+    filter: blur(14px);
+    transform: translateY(0.35em);
+    transition: opacity 0.8s var(--ease), filter 0.8s var(--ease), transform 0.8s var(--ease);
+  }
+  .blur-word.is-visible {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    animation: blur-in 0.9s var(--ease) backwards;
   }
 
-  @keyframes slideUp {
-    from {
-      opacity: 0;
-      transform: translateY(30px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
+  .text-gradient {
+    background: linear-gradient(100deg, #10b981, #a7f3d0);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .title-line {
+    display: block;
+    width: 72px;
+    height: 2px;
+    margin: 0 auto 1.25rem;
+    background: linear-gradient(90deg, transparent, rgb(var(--mint)), transparent);
+    transform: scaleX(0);
+    transition: transform 1s var(--ease) 0.35s;
+  }
+  .title-line.is-visible {
+    transform: none;
+  }
+
+  /* Halo vert qui suit la souris sur les cartes */
+  .card-glow {
+    position: relative;
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.05);
+    transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
+  }
+  .card-glow::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0;
+    background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 0%), rgb(var(--mint) / 0.14), transparent 70%);
+    transition: opacity 0.5s var(--ease);
+  }
+  .card-glow:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 0 0 1px rgb(var(--mint) / 0.35), 0 24px 50px -24px rgb(var(--mint) / 0.35);
+  }
+  .card-glow:hover::before {
+    opacity: 1;
+  }
+
+  /* Bouton principal : reflet qui tourne sur le contour */
+  .btn-orbit {
+    border: 2px solid transparent;
+    background:
+      linear-gradient(#0b3b2e, #0b3b2e) padding-box,
+      conic-gradient(from var(--angle), rgb(var(--mint) / 0.25) 65%, #ecfdf5 85%, rgb(var(--mint) / 0.25)) border-box;
+    animation: orbit 5s linear infinite;
+    transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+  }
+  .btn-orbit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 40px -14px rgb(var(--mint) / 0.6);
+  }
+
+  .nav-link {
+    position: relative;
+  }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -6px;
+    height: 1px;
+    background: rgb(var(--mint));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s var(--ease);
+  }
+  .nav-link:hover::after,
+  .nav-link.is-active::after {
+    transform: none;
+  }
+
+  /* Image dévoilée comme un rideau */
+  .unveil {
+    clip-path: inset(12% 12% 12% 12% round 24px);
+    transition: clip-path 1.3s var(--ease) 0.15s;
+  }
+  .reveal.is-visible .unveil {
+    clip-path: inset(0 round 8px);
+  }
+
+  .scroll-progress {
+    position: fixed;
+    inset: 0 0 auto;
+    height: 2px;
+    z-index: 60;
+    background: linear-gradient(90deg, #10b981, #a7f3d0);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  /* Lueurs vertes au-dessus des fonds de section, sans bloquer les clics */
+  .ambient {
+    position: fixed;
+    inset: -20%;
+    z-index: 5;
+    pointer-events: none;
+    background:
+      radial-gradient(38vmax circle at 20% 30%, rgb(var(--mint) / 0.07), transparent 70%),
+      radial-gradient(34vmax circle at 85% 75%, rgb(var(--mint) / 0.06), transparent 70%);
+    animation: drift 24s ease-in-out infinite alternate;
+  }
+
+  .lightbox {
+    width: 100vw;
+    height: 100vh;
+    max-width: none;
+    max-height: none;
+    background: transparent;
+    animation: blur-in 0.4s var(--ease);
+  }
+  .lightbox[open] {
+    display: grid;
+    place-items: center;
+  }
+  .lightbox::backdrop {
+    background: rgb(3 7 18 / 0.92);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+}
+
+@keyframes blur-in {
+  from {
+    opacity: 0;
+    filter: blur(14px);
+    transform: translateY(0.35em);
+  }
+}
+
+@keyframes orbit {
+  to {
+    --angle: 360deg;
+  }
+}
+
+@keyframes drift {
+  to {
+    transform: translate(8%, 6%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .reveal,
+  .blur-word {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+  .title-line {
+    transform: none;
+  }
+  .unveil {
+    clip-path: none;
   }
 }

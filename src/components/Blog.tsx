@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
 import { Calendar, ArrowRight } from 'lucide-react';
 import { supabase } from '../lib/supabase';
+import { asset } from '../lib/asset';
+import SectionTitle from './SectionTitle';
 
 interface BlogPost {
   id: string;
@@ -28,7 +30,11 @@ export default function Blog({ onArticleSelect }: BlogProps) {
 
   useEffect(() => {
     const fetchPosts = async () => {
-      const { data, error } = await supabase
+      if (!supabase) {
+        setLoading(false);
+        return;
+      }
+      const { data } = await supabase
         .from('blog_articles')
         .select('*')
         .order('date', { ascending: false });
@@ -67,13 +73,12 @@ export default function Blog({ onArticleSelect }: BlogProps) {
   return (
     <section id="blog" className="py-20 bg-gray-900">
       <div className="container mx-auto px-6">
-        <h2 className="text-4xl md:text-5xl font-bold text-white text-center mb-4">
-          Blog
-        </h2>
-        <p className="text-gray-400 text-center mb-12 max-w-2xl mx-auto">
-          Articles et tutoriels sur la cybersécurité, les réseaux et le développement IT
-        </p>
+        <SectionTitle
+          title="Blog"
+          subtitle="Articles et tutoriels sur la cybersécurité, les réseaux et le développement IT"
+        />
 
+        {blogPosts.length > 0 && (
         <div className="flex flex-wrap justify-center gap-3 mb-12">
           {categories.map((cat) => (
             <button
@@ -89,6 +94,7 @@ export default function Blog({ onArticleSelect }: BlogProps) {
             </button>
           ))}
         </div>
+        )}
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {filteredPosts.map((post) => (
@@ -99,7 +105,7 @@ export default function Blog({ onArticleSelect }: BlogProps) {
             >
               <div className="relative h-48 overflow-hidden">
                 <img
-                  src={post.image}
+                  src={asset(post.image)}
                   alt={post.title}
                   className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
                 />
@@ -151,7 +157,9 @@ export default function Blog({ onArticleSelect }: BlogProps) {
         {filteredPosts.length === 0 && (
           <div className="text-center py-12">
             <p className="text-gray-400 text-lg">
-              Aucun article trouvé dans cette catégorie.
+              {blogPosts.length === 0
+                ? 'Les premiers articles arrivent bientôt.'
+                : 'Aucun article trouvé dans cette catégorie.'}
             </p>
           </div>
         )}

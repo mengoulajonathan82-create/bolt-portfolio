@@ -28,6 +28,7 @@ export default function CommentForm({ articleId, onCommentAdded }: CommentFormPr
     setLoading(true);
 
     try {
+      if (!supabase) throw new Error('Supabase non configuré');
       const { error } = await supabase.from('blog_comments').insert({
         article_id: articleId,
         author_name: formData.author_name,
@@ -42,7 +43,7 @@ export default function CommentForm({ articleId, onCommentAdded }: CommentFormPr
       onCommentAdded();
 
       setTimeout(() => setMessage(''), 5000);
-    } catch (error) {
+    } catch {
       setMessage('Erreur lors de la publication du commentaire');
     } finally {
       setLoading(false);
