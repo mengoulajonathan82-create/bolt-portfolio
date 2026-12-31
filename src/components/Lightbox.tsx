@@ -13,11 +13,13 @@ export default function Lightbox({ src, alt, onClose }: LightboxProps) {
 
   useEffect(() => {
     const dialog = ref.current;
-    dialog?.showModal();
+    // Repli pour les navigateurs sans showModal (iOS < 15.4)
+    if (dialog?.showModal) dialog.showModal();
+    else dialog?.setAttribute('open', '');
     document.body.style.overflow = 'hidden';
     return () => {
       document.body.style.overflow = '';
-      dialog?.close();
+      dialog?.close?.();
     };
   }, []);
 
