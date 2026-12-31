@@ -36,7 +36,6 @@ export const projects: Project[] = [
       "Agent IA métier piloté depuis Telegram : il comprend les messages écrits et vocaux, crée les visuels, rédige les publications et les met en ligne sur Facebook après validation humaine.",
     technologies: ['n8n', 'Agents IA', 'Google Gemini', 'Groq', 'Telegram', 'Google Sheets'],
     image: 'images/agent-ia-community-manager.webp',
-    // Dépôt privé : une fois rendu public, retirer les // de la ligne suivante.
-    // github_url: 'https://github.com/mengoulajonathan82-create/n8n-ai-community-manager',
+    github_url: 'https://github.com/mengoulajonathan82-create/n8n-ai-community-manager',
   },
 ];

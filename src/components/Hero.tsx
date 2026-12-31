@@ -19,36 +19,42 @@ export default function Hero() {
   }, [index]);
 
   return (
-    <section
-      id="home"
-      className="min-h-screen flex items-center justify-center text-white relative overflow-hidden bg-cover bg-center md:bg-fixed"
-      style={{ backgroundImage: `url('${asset('images/hero.webp')}')` }}
-    >
-      {/* Overlay sombre pour améliorer la lisibilité du texte */}
-      <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/65 to-gray-900"></div>
+    <section id="home" className="min-h-screen flex items-end md:items-center text-white relative overflow-hidden bg-gray-900">
+      {/* Photo : en haut sur mobile, à droite sur ordinateur */}
+      <div
+        aria-hidden="true"
+        className="hero-photo absolute top-0 right-0 w-full h-[56vh] md:w-[62%] md:h-full bg-cover bg-[50%_20%]"
+        style={{ backgroundImage: `url('${asset('images/hero.webp')}')` }}
+      />
 
-      <div className="container mx-auto px-6 py-20 relative z-10">
-        <div className="max-w-4xl mx-auto text-center">
-          <div className="mb-8 rise">
-            <p className="text-sm text-gray-300 mb-6">Bienvenue sur mon portfolio</p>
-          </div>
+      {/* Assombrit le haut de la photo pour que le menu reste lisible */}
+      <div aria-hidden="true" className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-gray-900 via-gray-900/80 to-transparent" />
 
-          <h1 className="text-5xl md:text-7xl font-bold mb-4">
-            <BlurText text="Jonathan MENGOULA" highlight={['MENGOULA']} />
+      <div className="container mx-auto px-6 pb-14 pt-[36vh] md:py-28 relative z-10">
+        <div className="max-w-2xl text-center md:text-left">
+          <p className="rise text-sm md:text-base text-gray-300 mb-4">Bienvenue sur mon portfolio</p>
+
+          <h1 className="mb-5 leading-none">
+            <span className="block text-3xl md:text-5xl font-light tracking-wide mb-2">
+              <BlurText text="Jonathan" />
+            </span>
+            <span className="block text-[clamp(3rem,15vw,4.5rem)] md:text-[clamp(4.5rem,8.2vw,7.5rem)] font-extrabold tracking-tight">
+              <BlurText text="MENGOULA" highlight={['MENGOULA']} />
+            </span>
           </h1>
 
-          <div className="h-16 mb-8">
-            <p className="text-2xl md:text-3xl text-emerald-400 font-light">
-              {text}
-              <span className="animate-pulse">|</span>
-            </p>
-          </div>
+          <span aria-hidden="true" className="hero-line mx-auto md:mx-0" />
 
-          <p className="text-xl text-gray-200 mb-12 max-w-2xl mx-auto rise" style={{ animationDelay: '350ms' }}>
+          <p className="min-h-[2.5rem] mb-5 text-xl md:text-3xl text-emerald-400 font-light">
+            {text}
+            <span className="animate-pulse">|</span>
+          </p>
+
+          <p className="text-base md:text-lg text-gray-200 mb-9 max-w-xl mx-auto md:mx-0 rise" style={{ animationDelay: '350ms' }}>
             Étudiant en réseaux, cybersécurité et développement. Je conçois aussi des agents IA métiers et des automatisations au service d'infrastructures plus sûres.
           </p>
 
-          <div className="flex flex-col items-center space-y-6 rise" style={{ animationDelay: '500ms' }}>
+          <div className="flex flex-col md:flex-row items-center gap-6 rise" style={{ animationDelay: '500ms' }}>
             <div className="flex justify-center space-x-6">
               <a
                 href="https://github.com/mengoulajonathan82-create"

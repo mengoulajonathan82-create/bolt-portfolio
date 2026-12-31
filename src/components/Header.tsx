@@ -1,12 +1,13 @@
 import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
+import { asset } from '../lib/asset';
 
 const navItems = [
   { id: 'home', label: 'Accueil' },
   { id: 'about', label: 'À propos' },
   { id: 'projects', label: 'Projets' },
   { id: 'skills', label: 'Compétences' },
-  { id: 'blog', label: 'Blog' },
+  { id: 'gallery', label: 'Galerie' },
   { id: 'contact', label: 'Contact' },
 ];
 
@@ -50,9 +51,10 @@ export default function Header() {
               e.preventDefault();
               scrollToSection('home');
             }}
-            className="text-2xl font-bold text-white hover:text-emerald-400 transition-colors"
+            aria-label="Retour à l'accueil"
+            className="block transition-transform duration-500 ease-smooth hover:scale-110"
           >
-            Portfolio
+            <img src={asset('images/logo.webp')} alt="" width={44} height={44} />
           </a>
 
           <div className="hidden md:flex space-x-8">

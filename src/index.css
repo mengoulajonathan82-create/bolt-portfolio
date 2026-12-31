@@ -71,6 +71,30 @@
     color: transparent;
   }
 
+  /* La photo se fond dans l'arrière-plan pour garder le nom lisible */
+  .hero-photo {
+    -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent);
+    mask-image: linear-gradient(to bottom, #000 45%, transparent);
+    filter: brightness(0.8);
+    animation: fade 1.4s var(--ease) backwards;
+  }
+  @media (min-width: 768px) {
+    .hero-photo {
+      -webkit-mask-image: linear-gradient(to right, transparent, #000 45%);
+      mask-image: linear-gradient(to right, transparent, #000 45%);
+    }
+  }
+  .hero-line {
+    display: block;
+    width: 96px;
+    height: 3px;
+    margin-bottom: 1.25rem;
+    border-radius: 3px;
+    background: linear-gradient(90deg, #10b981, #a7f3d0);
+    transform-origin: left;
+    animation: grow 1s var(--ease) 0.5s backwards;
+  }
+
   .title-line {
     display: block;
     width: 72px;
@@ -188,6 +212,18 @@
   }
   .lightbox::backdrop {
     background: rgb(3 7 18 / 0.92);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes grow {
+  from {
+    transform: scaleX(0);
   }
 }
 

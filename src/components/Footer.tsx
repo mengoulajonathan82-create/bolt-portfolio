@@ -1,3 +1,4 @@
+import { asset } from '../lib/asset';
 import { Github, Linkedin, Mail } from 'lucide-react';
 
 export default function Footer() {
@@ -8,7 +9,10 @@ export default function Footer() {
       <div className="container mx-auto px-6">
         <div className="grid md:grid-cols-3 gap-8 mb-8">
           <div>
-            <h3 className="text-2xl font-bold mb-4 text-emerald-400">Portfolio</h3>
+            <div className="flex items-center gap-3 mb-4">
+              <img src={asset('images/logo.webp')} alt="" width={48} height={48} loading="lazy" />
+              <h3 className="text-xl font-bold">Jonathan MENGOULA</h3>
+            </div>
             <p className="text-gray-400 leading-relaxed">
               Étudiant en réseaux et sécurité, passionné par la cybersécurité, le développement et l'intelligence artificielle.
             </p>
@@ -21,6 +25,7 @@ export default function Footer() {
                 { id: 'about', label: 'À propos' },
                 { id: 'projects', label: 'Projets' },
                 { id: 'skills', label: 'Compétences' },
+                { id: 'gallery', label: 'Galerie' },
                 { id: 'contact', label: 'Contact' },
               ].map(({ id, label }) => (
                 <li key={id}>
