@@ -1,10 +1,16 @@
-import { Shield, Terminal, Network, Server, Code, Database, Award, ExternalLink } from 'lucide-react';
+import { Bot, Shield, Terminal, Network, Server, Code, Database, Award, ExternalLink } from 'lucide-react';
 import { certificates } from '../data/certificates';
 import { asset } from '../lib/asset';
 import Reveal from './Reveal';
 import SectionTitle from './SectionTitle';
 
 const skillCategories = [
+  {
+    title: 'Intelligence artificielle & Automatisation',
+    icon: <Bot className="text-emerald-400" size={24} />,
+    skills: ['Agents IA métiers', 'n8n', 'Google Gemini', 'Groq', 'Intégration d\'API', 'Automatisation NetSecOps', 'Bots Telegram'],
+    wide: true
+  },
   {
     title: 'Cybersécurité',
     icon: <Shield className="text-emerald-400" size={24} />,
@@ -49,7 +55,7 @@ export default function Skills() {
         {/* Compétences */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-20">
           {skillCategories.map((category, index) => (
-            <Reveal key={index} delay={(index % 3) * 100} className="h-full">
+            <Reveal key={index} delay={(index % 3) * 100} className={`h-full ${category.wide ? 'md:col-span-2 lg:col-span-3' : ''}`}>
             <div className="card-glow h-full bg-gray-800 rounded-lg p-6">
               <div className="flex items-center space-x-3 mb-4">
                 {category.icon}

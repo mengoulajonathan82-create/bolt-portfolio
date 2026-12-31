@@ -14,7 +14,7 @@ export default function Projects() {
       <div className="container mx-auto px-6">
         <SectionTitle
           title="Projets"
-          subtitle="Une sélection de mes réalisations techniques en réseaux, cybersécurité et développement"
+          subtitle="Une sélection de mes réalisations techniques en réseaux, cybersécurité, développement et intelligence artificielle"
         />
 
         {projects.length === 0 && (
@@ -30,20 +30,23 @@ export default function Projects() {
                     type="button"
                     onClick={() => setSelected(project)}
                     aria-label={`Agrandir l'image du projet ${project.title}`}
-                    className="relative block w-full h-48 overflow-hidden bg-white"
+                    className="relative block w-full aspect-video overflow-hidden"
+                    style={{ backgroundColor: project.logoBackground }}
                   >
                     <img
                       src={asset(project.image)}
                       alt=""
                       loading="lazy"
-                      className="w-full h-full object-cover transition-transform duration-700 ease-smooth group-hover:scale-105"
+                      className={`w-full h-full transition-transform duration-700 ease-smooth group-hover:scale-105 ${
+                        project.logoBackground ? 'object-contain p-4' : 'object-cover object-top'
+                      }`}
                     />
                     <span className="absolute top-3 right-3 p-2 rounded-full bg-gray-900/80 text-emerald-400">
                       <Maximize2 size={16} />
                     </span>
                   </button>
                 ) : (
-                  <div className="h-48 grid place-items-center bg-gradient-to-br from-emerald-900/60 to-gray-900 text-emerald-400">
+                  <div className="aspect-video grid place-items-center bg-gradient-to-br from-emerald-900/60 to-gray-900 text-emerald-400">
                     <FolderGit2 size={56} strokeWidth={1.25} />
                   </div>
                 )}

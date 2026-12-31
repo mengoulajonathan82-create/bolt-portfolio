@@ -5,7 +5,7 @@ import BlurText from './BlurText';
 
 export default function Hero() {
   const [text, setText] = useState('');
-  const fullText = 'Etudiant IT & Cybersécurité';
+  const fullText = 'Étudiant IT, Cybersécurité & IA';
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
@@ -45,7 +45,7 @@ export default function Hero() {
           </div>
 
           <p className="text-xl text-gray-200 mb-12 max-w-2xl mx-auto rise" style={{ animationDelay: '350ms' }}>
-            Etudiant en réseaux, cybersécurité et développement. Passionné par les infrastructures sécurisées et l'innovation technologique.
+            Étudiant en réseaux, cybersécurité et développement. Je conçois aussi des agents IA métiers et des automatisations au service d'infrastructures plus sûres.
           </p>
 
           <div className="flex flex-col items-center space-y-6 rise" style={{ animationDelay: '500ms' }}>

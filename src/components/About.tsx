@@ -25,6 +25,9 @@ export default function About() {
                 <p className="text-gray-300 leading-relaxed mb-4">
                   Passionné par la technologie depuis mon plus jeune âge, j'ai développé une expertise approfondie en réseaux, cybersécurité et développement. Mon parcours m'a permis d'acquérir des compétences techniques solides, notamment en administration système Linux, configuration d'infrastructures réseau et analyse de sécurité.
                 </p>
+                <p className="text-gray-300 leading-relaxed mb-4">
+                  Je mets aussi l'intelligence artificielle au service du terrain : je conçois des agents IA métiers et des automatisations avec n8n, de l'analyse d'incidents réseau à la gestion de publications.
+                </p>
                 <p className="text-gray-300 leading-relaxed">
                   Basé à Yaoundé, j'ai eu l'opportunité de travailler sur des projets variés allant de la mise en place de réseaux campus à la participation à des CTF internationaux. Je suis constamment à la recherche de nouveaux défis techniques et d'opportunités pour approfondir mes connaissances.
                 </p>

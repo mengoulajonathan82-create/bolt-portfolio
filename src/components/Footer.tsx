@@ -10,7 +10,7 @@ export default function Footer() {
           <div>
             <h3 className="text-2xl font-bold mb-4 text-emerald-400">Portfolio</h3>
             <p className="text-gray-400 leading-relaxed">
-              Etudiant en Réseaux et sécurité passionné par la cybersécurité, les réseaux et le développement.
+              Étudiant en réseaux et sécurité, passionné par la cybersécurité, le développement et l'intelligence artificielle.
             </p>
           </div>
           <div>
