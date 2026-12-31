@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Github, Linkedin, Mail, Download } from 'lucide-react';
+import { Github, Linkedin, Mail } from 'lucide-react';
 import { asset } from '../lib/asset';
 import BlurText from './BlurText';
 
@@ -82,15 +82,6 @@ export default function Hero() {
                 <Mail size={24} />
               </a>
             </div>
-
-            <a
-              href={asset('documents/cv.pdf')}
-              download="CV-Jonathan-MENGOULA.pdf"
-              className="inline-flex items-center space-x-2 btn-orbit text-white font-semibold py-3 px-8 rounded-full"
-            >
-              <Download size={20} />
-              <span>Télécharger mon CV</span>
-            </a>
           </div>
         </div>
       </div>

@@ -16,6 +16,16 @@ export interface Certificate {
 // liste, déposer le badge dans public/images/ et le PDF dans public/documents/.
 export const certificates: Certificate[] = [
   {
+    title: "CCNA: Switching, Routing, and Wireless Essentials",
+    issuer: "Cisco Networking Academy",
+    date: "26/11/2026",
+    description: "Cisco certifie que le titulaire de ce badge a réussi le cours Commutation, routage et réseaux sans fil : configuration sécurisée de LAN filaires et Wi-Fi, protocoles de redondance et résolution de problèmes.",
+    skills: ["Access Connectivity", "Access Security", "First-hop Redundancy", "High Availability", "IP services", "Routing", "Switching Protocols", "Wireless LAN Controllers"],
+    image: "images/ccna-switching-routing-wireless-essentials.png",
+    badgeUrl: "https://www.credly.com/badges/4e839a5d-1dc3-423f-aacf-1bca844715f0/public_url",
+    pdfUrl: "documents/CCNA-Switching-Routing-Wireless-Essentials.pdf",
+  },
+  {
     title: "CCNA: Introduction to Networks",
     issuer: "Cisco Networking Academy",
     date: "06/03/2026",
