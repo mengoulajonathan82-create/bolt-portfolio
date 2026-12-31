@@ -38,9 +38,9 @@ export default function About() {
             <Reveal className="md:w-1/2" delay={120}>
               <div className="unveil rounded-lg overflow-hidden h-full shadow-2xl border-4 border-emerald-400/30 hover:border-emerald-400 transition-all duration-300">
                 <img
-                  src={asset('images/profil.jpg')}
-                  alt="Jonathan MENGOULA"
-                  className="w-full h-full object-cover"
+                  src={asset('images/a-propos.webp')}
+                  alt="Jonathan MENGOULA prenant la parole au micro"
+                  className="w-full h-full object-cover object-[50%_25%]"
                   style={{ minHeight: '400px' }}
                 />
               </div>
